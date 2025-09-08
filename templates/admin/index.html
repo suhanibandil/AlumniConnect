@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="grid two">
+  <div class="card">
+    <h3>Alumni</h3>
+    <p class="muted">Total: {{ total_alumni }}</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('admin_alumni_list') }}">Manage</a>
+      <a class="btn outline" href="{{ url_for('export_alumni_csv') }}">Export CSV</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Messages</h3>
+    <p class="muted">Total: {{ total_messages }}</p>
+    <div class="row">
+      <a class="btn outline" href="{{ url_for('messages') }}">View Messages</a>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <h3>Import Alumni CSV</h3>
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('import_alumni_csv') }}" class="row">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="btn" type="submit">Import</button>
+  </form>
+  <p class="muted">Required headers: full_name, graduation_year, degree, industry, current_role, company, location, linkedin, email, bio</p>
+</div>
+{% endblock %}
+
+

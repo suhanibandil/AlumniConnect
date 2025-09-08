@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Import Alumni CSV{% endblock %}
+{% block content %}
+<h1>Import Alumni CSV</h1>
+<div class="card">
+  <form method="post" enctype="multipart/form-data" class="row">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="btn" type="submit">Import</button>
+    <a class="btn outline" href="{{ url_for('admin_index') }}">Back</a>
+  </form>
+  <p class="muted">CSV header: full_name, graduation_year, degree, industry, current_role, company, location, linkedin, email, bio</p>
+</div>
+{% endblock %}
+
+

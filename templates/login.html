@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1>Admin Login</h1>
+<form method="post" class="form-grid" action="{{ url_for('login') }}">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <div class="row">
+        <button class="btn" type="submit">Login</button>
+        <a class="btn outline" href="{{ url_for('home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+
+

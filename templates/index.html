@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Alumni Connect · Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Connect Students and Alumni</h1>
+        <p>Discover mentors, explore careers, and grow your network in a single place.</p>
+        <div class="hero-cta">
+            <a href="{{ url_for('directory') }}" class="btn">Explore Directory</a>
+            <a href="{{ url_for('create_alumni') }}" class="btn outline">Add Alumni</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Recently Added Alumni</h2>
+    <div class="grid cards">
+        {% for a in latest_alumni %}
+        <article class="card">
+            <h3><a href="{{ url_for('view_alumni', alumni_id=a.id) }}">{{ a.full_name }}</a></h3>
+            <p class="muted">{{ a.degree or '—' }} · {{ a.graduation_year }}</p>
+            <p>{{ a.current_role or '—' }} at {{ a.company or '—' }}</p>
+            <p class="muted">{{ a.industry or 'Industry' }} · {{ a.location or 'Location' }}</p>
+        </article>
+        {% else %}
+        <p class="muted">No alumni yet. Be the first to add one!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

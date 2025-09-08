@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit Alumni' if alumni else 'Add Alumni' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit Alumni' if alumni else 'Add Alumni' }}</h1>
+
+<form method="post" class="form-grid">
+    <label>Full name<input type="text" name="full_name" value="{{ alumni.full_name if alumni else '' }}" required></label>
+    <label>Graduation year<input type="number" name="graduation_year" value="{{ alumni.graduation_year if alumni else '' }}" required></label>
+    <label>Degree<input type="text" name="degree" value="{{ alumni.degree if alumni else '' }}"></label>
+    <label>Industry<input type="text" name="industry" value="{{ alumni.industry if alumni else '' }}"></label>
+    <label>Current role<input type="text" name="current_role" value="{{ alumni.current_role if alumni else '' }}"></label>
+    <label>Company<input type="text" name="company" value="{{ alumni.company if alumni else '' }}"></label>
+    <label>Location<input type="text" name="location" value="{{ alumni.location if alumni else '' }}"></label>
+    <label>LinkedIn URL<input type="url" name="linkedin" value="{{ alumni.linkedin if alumni else '' }}"></label>
+    <label>Email<input type="email" name="email" value="{{ alumni.email if alumni else '' }}"></label>
+    <label class="full">Bio<textarea name="bio" rows="5">{{ alumni.bio if alumni else '' }}</textarea></label>
+    <div class="row">
+        <button class="btn" type="submit">{{ 'Update' if alumni else 'Create' }}</button>
+        <a class="btn outline" href="{{ url_for('directory') }}">Cancel</a>
+    </div>
+    
+</form>
+{% endblock %}
+
+

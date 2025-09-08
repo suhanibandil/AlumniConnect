@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<h1>Messages</h1>
+<div class="stack">
+    {% for m in messages %}
+    <article class="message">
+        <header class="row space-between">
+            <h3>{{ m.subject }}</h3>
+            <span class="muted">{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+        </header>
+        <p class="muted">From {{ m.sender_name }} ({{ m.sender_email }}) about <a href="{{ url_for('view_alumni', alumni_id=m.alumni.id) }}">{{ m.alumni.full_name }}</a></p>
+        <p>{{ m.body }}</p>
+    </article>
+    {% else %}
+    <p class="muted">No messages yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+
