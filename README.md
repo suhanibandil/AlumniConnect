@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AlumniConnect (Flask)
 
 A simple, appealing web app to manage alumni data and connect students with alumni.
@@ -62,3 +63,7 @@ A simple, appealing web app to manage alumni data and connect students with alum
 - Admin dashboard: `/admin` (requires login). CSV export: `/admin/export/alumni.csv`. CSV import on dashboard.
 
 
+=======
+# AlumniConnect
+A simple, appealing web app to manage alumni data and connect students with alumni.
+>>>>>>> 44b50414b9a50c55010417d4bc0ed7aed46e09dd
