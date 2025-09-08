@@ -91,6 +91,18 @@ def admin_required(view_func):
     return wrapper
 
 
+@app.before_request
+def require_login_for_site():
+    # Allow unauthenticated access to login, signup, static files, and CLI commands
+    allowed_endpoints = {'login', 'signup', 'static'}
+    endpoint = request.endpoint or ''
+    if not current_user.is_authenticated and endpoint not in allowed_endpoints:
+        # Permit favicon and root redirects to login
+        if request.path.startswith('/static'):
+            return None
+        return redirect(url_for('signup', next=request.url))
+
+
 @app.route('/')
 def home():
     latest_alumni = Alumni.query.order_by(Alumni.created_at.desc()).limit(6).all()
@@ -280,6 +292,30 @@ def logout():
     logout_user()
     flash('Logged out.', 'info')
     return redirect(url_for('home'))
+
+
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if request.method == 'POST':
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
+        confirm = request.form.get('confirm', '')
+        if not email or not password:
+            flash('Email and password are required.', 'danger')
+            return render_template('signup.html')
+        if password != confirm:
+            flash('Passwords do not match.', 'danger')
+            return render_template('signup.html')
+        if User.query.filter_by(email=email).first():
+            flash('An account with this email already exists.', 'danger')
+            return render_template('signup.html')
+        user = User(email=email, password_hash=generate_password_hash(password), is_admin=False)
+        db.session.add(user)
+        db.session.commit()
+        login_user(user)
+        flash('Account created. You are now signed in.', 'success')
+        return redirect(url_for('home'))
+    return render_template('signup.html')
 
 
 # Admin dashboard and CSV tools

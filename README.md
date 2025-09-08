@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # AlumniConnect (Flask)
 
 A simple, appealing web app to manage alumni data and connect students with alumni.
@@ -61,9 +60,30 @@ A simple, appealing web app to manage alumni data and connect students with alum
 - For a real deployment, configure email delivery and authentication.
 - The secret key is for development only.
 - Admin dashboard: `/admin` (requires login). CSV export: `/admin/export/alumni.csv`. CSV import on dashboard.
+- Sign in: `/login`, Sign up: `/signup`.
+
+## Deployment (Render one-click)
+
+1. Push this repository to GitHub.
+2. Click Deploy to Render and select your repo:
+
+   - Create a new Web Service
+   - Use `Python` environment
+   - Build command: `pip install -r requirements.txt`
+   - Start command: `gunicorn -w 3 -k gthread -t 120 -b 0.0.0.0:$PORT app:app`
+   - Add environment variables (optional for email): `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_DEFAULT_SENDER`, `MAIL_USE_TLS`, `MAIL_USE_SSL`.
+   - Add `ADMIN_EMAIL` and `ADMIN_PASSWORD` to create your admin in the first boot shell or via `flask create-admin` using Render Shell.
+
+3. After first deploy, open the Render Shell and run:
+   ```bash
+   flask create-admin
+   ```
+
+Your live site URL will be provided by Render, e.g. `https://alumni-connect.onrender.com`.
+
+## Deployment (Railway/Heroku-like)
+
+- Procfile is included. Ensure you set the same env vars and use the start command
+  `gunicorn -w 3 -k gthread -t 120 -b 0.0.0.0:$PORT app:app`.
 
 
-=======
-# AlumniConnect
-A simple, appealing web app to manage alumni data and connect students with alumni.
->>>>>>> 44b50414b9a50c55010417d4bc0ed7aed46e09dd

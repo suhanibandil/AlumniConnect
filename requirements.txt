@@ -4,5 +4,6 @@ SQLAlchemy==2.0.32
 click==8.1.7
 Flask-Login==0.6.3
 Flask-Mail==0.9.1
+gunicorn==22.0.0
 
 
